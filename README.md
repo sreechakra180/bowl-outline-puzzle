@@ -1,21 +1,59 @@
-# CodeVita - Algorithmic Contest Solutions
+# Bowl Outline
 
-A collection of optimized python solutions addressing complex data structures, graph theory, and dynamic programming challenges.
+Finds the length of a bowl shape from a set of points.
 
-# Overview
-Solving performance-critical algorithmic challenges under strict time constraints requires optimized data structures, time-complexity analysis, and clean logic. `CodeVita` compiles Python solutions for competitive programming. These scripts implement advanced algorithms (DFS/BFS, Dijkstra's, dynamic programming memoization, binary searches) to resolve complex computational constraints.
+<!-- demo:start -->
+[![Watch the demo of Bowl Outline](./demo-thumbnail.jpg)](https://drive.google.com/file/d/107su6BHjvfyWX33ZJVD6HH1KhESG0Lyf/view)
 
-# Core Engineering Highlights
-* **Graph Algorithms**: Implements optimized graph traversals and shortest-path solvers.
-* **Dynamic Programming**: Uses memoization and tabulation to optimize recursive functions.
-* **Efficient I/O Handlers**: Deploys fast input/output parsing routines to prevent timeout errors.
+**[Watch the video on Google Drive](https://drive.google.com/file/d/107su6BHjvfyWX33ZJVD6HH1KhESG0Lyf/view)** (2:53, AI voice) · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# Tech Stack & Rationale
-* **Python** -> Dynamic scripting, rich built-in collections, and rapid debugging.
+**Status:** Completed - live tested
+<!-- demo:end -->
 
-# Future Expansion
-* **Automated Test Runner**: Build a shell script to run solution binaries against target input/output test cases.
-* **Complexity Benchmarks**: Include runtime profiles comparing execution times across different algorithms.
+## The problem
 
-# Developer Notes
-This repository documents algorithmic R&D, focused on optimizing loops and memory allocations to meet competitive programming limits.
+The points of a bowl are given in any order. The task is to find the length of its outline without the open top.
+
+## What it does
+
+- Two walls and a lower curve
+- Ignores points inside the shape
+- Fast sorting based method
+
+## How it works
+
+```mermaid
+flowchart LR
+    n00["Points<br/>In any order"]
+    n10["Sort<br/>Left to right"]
+    n20["Lower hull<br/>Drop inner points"]
+    n30["Length<br/>Rounded result"]
+    n00 --> n10
+    n10 --> n20
+    n20 --> n30
+```
+
+## Components
+
+| Part | Where | What it does |
+|---|---|---|
+| Solution | `ques1.py` | Complete solution |
+
+## Design decisions
+
+- Sorting first makes one pass enough
+
+## Run it
+
+```
+python ques1.py
+```
+
+## Built with
+
+Python, standard library
+
+## Known limits
+
+- One solved question
+- The task text is not in the folder, so the goal is read from the code
